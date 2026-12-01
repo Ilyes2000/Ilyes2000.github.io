@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ilyes Sais</title>
+<meta name="description" content="Ilyes Sais, research portfolio in medical AI, vision language models and LLM agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a narrow left rail of section labels, like a lab notebook index; collapses to a single column on phones. */
+:root{
+  --bg:#f5f7f8;
+  --surface:#ffffff;
+  --ink:#14202b;
+  --muted:#556270;
+  --line:#d9e0e5;
+  --accent:#1f5f8b;
+  --accent-soft:#e3eef5;
+  --signal:#b4532a;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161c; --surface:#151f27; --ink:#e4ebf0; --muted:#97a6b3; --line:#26343f;
+    --accent:#7db7de; --accent-soft:#1a2d3b; --signal:#e39a74; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161c; --surface:#151f27; --ink:#e4ebf0; --muted:#97a6b3; --line:#26343f;
+  --accent:#7db7de; --accent-soft:#1a2d3b; --signal:#e39a74; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* Hero */
+header.hero{padding-block:4.5rem 3rem;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.025em;margin:.6rem 0 1.2rem}
+.lede{font-size:1.25rem;line-height:1.5;max-width:40ch;margin:0;text-wrap:pretty}
+.lede em{font-style:normal;color:var(--accent);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.pill{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--f-mono);font-size:.82rem;padding:.5rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.pill svg{width:15px;height:15px;flex:none}
+.mail{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-mono);font-size:.82rem;padding:.35rem .4rem .35rem .85rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.mail span{user-select:all}
+.mail button{font:inherit;font-size:.75rem;border:0;border-radius:999px;padding:.25rem .65rem;background:var(--accent-soft);color:var(--accent);cursor:pointer}
+.status{margin-top:1.6rem;font-size:.95rem;color:var(--muted)}
+.status b{color:var(--ink);font-weight:600}
+
+/* Sections */
+section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:2rem;padding-block:3rem;border-bottom:1px solid var(--line)}
+section > h2{font-family:var(--f-mono);font-weight:500;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.35rem 0 0}
+.body{min-width:0;display:flex;flex-direction:column;gap:1.4rem}
+.body p{margin:0;max-width:66ch}
+h3{font-family:var(--f-display);font-weight:600;font-size:1.12rem;line-height:1.35;margin:0;text-wrap:balance;letter-spacing:-.005em}
+.meta{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+
+/* Research themes */
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.theme{border-top:2px solid var(--accent);padding-top:.9rem}
+.theme p{font-size:.98rem;color:var(--muted)}
+.theme h3{margin-bottom:.4rem}
+
+/* Publications */
+.pub{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.venue{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;padding:.2rem .55rem;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.tag.warm{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.authors{font-size:.95rem;color:var(--muted)}
+.authors b{color:var(--ink)}
+.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:.3rem}
+.figures div{background:var(--bg);padding:.8rem 1rem}
+.figures strong{display:block;font-family:var(--f-display);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.figures span{font-size:.85rem;color:var(--muted)}
+.pub p{font-size:.98rem}
+
+/* Timeline */
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem}
+.entry .when{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap;padding-top:.2rem}
+.entry .role{grid-column:1 / -1;color:var(--muted);font-size:.98rem}
+.entry ul{grid-column:1 / -1;margin:.3rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.25rem}
+.entry li{font-size:.98rem;max-width:68ch}
+.entry li::marker{color:var(--accent)}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.proj{border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;background:var(--surface);display:flex;flex-direction:column;gap:.55rem}
+.proj p{font-size:.96rem;color:var(--muted)}
+.proj .result{font-family:var(--f-mono);font-size:.76rem;color:var(--signal)}
+
+/* Awards */
+.awards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.awards li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:1rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.awards li:first-child{border-top:0;padding-top:0}
+.awards .yr{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.15rem}
+.awards b{font-weight:600}
+.awards small{display:block;color:var(--muted);font-size:.92rem}
+
+/* Education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 2rem}
+.edu div{display:flex;flex-direction:column;gap:.15rem}
+.edu .score{font-family:var(--f-mono);font-size:.78rem;color:var(--accent)}
+
+/* Skills */
+.kv{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.55rem 1rem;margin:0}
+.kv dt{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);padding-top:.15rem}
+.kv dd{margin:0}
+
+footer{padding-block:2.5rem 3.5rem;color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+
+@media (max-width:760px){
+  section{grid-template-columns:minmax(0,1fr);gap:1rem;padding-block:2.2rem}
+  .themes,.projects,.edu{grid-template-columns:minmax(0,1fr)}
+  header.hero{padding-block:3rem 2.2rem}
+  .entry{grid-template-columns:minmax(0,1fr)}
+  .entry .when{padding-top:0}
+  .kv{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .kv dd{margin-bottom:.6rem}
+}
+@media (max-width:420px){
+  .figures{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: no-preference){
+  .pill,.mail button{transition:border-color .15s,color .15s}
+}
+</style>
+</head>
+<body style="margin:0">
+
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Medical AI, vision language models and LLM agents</div>
+    <h1>Ilyes Sais</h1>
+    <p class="lede">I am applying for a PhD in <em>medical AI</em>. I want to understand when vision language models and LLM agents can be trusted, in hospitals and in every language patients speak.</p>
+    <div class="links">
+      <a class="pill" href="https://www.linkedin.com/in/ilyes-sais" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.830-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.330-1.96 2.7V21h-4z"/></svg>
+        LinkedIn</a>
+      <a class="pill" href="https://github.com/Ilyes2000" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.240-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.170-1.18 3.170-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub</a>
+      <a class="pill" href="https://openreview.net/forum?id=I89wzBV8OB" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>
+        NeurIPS 2026 paper</a>
+      <span class="mail"><span id="email">ilyessais2000@gmail.com</span><button type="button" id="copy-email">Copy</button></span>
+    </div>
+    <p class="status"><b>Looking for a PhD position starting in 2027</b> in medical AI and multimodal machine learning. I live in Paris.</p>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="body">
+      <p>I studied computer science at Université de Rennes and Université Paris Dauphine PSL. I then did two master's degrees at the same time: Data Science at Université Paris-Saclay, and the MVA at ENS Paris-Saclay, where I chose the health track.</p>
+      <p>I did my research internship at Thales cortAIx Labs, building LLM agents for teams of robots. Before that, I worked on synthetic health data at LISN and on document AI at IntelligIA. My first paper looks at what happens when you ask a medical vision language model the same question about the same chest X-ray in another language. Often the answer changes. I speak Kabyle, Arabic, French and English, so this problem means a lot to me, and it is the one I want to keep working on during my PhD.</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research interests</h2>
+    <div class="body">
+      <div class="themes">
+        <div class="theme">
+          <h3>Medical models in many languages</h3>
+          <p>How diagnoses from vision language models change with the language of the prompt, and how to make them stable so patients outside English speaking hospitals get the same quality of care.</p>
+        </div>
+        <div class="theme">
+          <h3>LLM agents you can check</h3>
+          <p>Agents that plan, search and act, tested in a way that every run can be repeated and every decision can be traced back to where it came from.</p>
+        </div>
+        <div class="theme">
+          <h3>World models for medicine</h3>
+          <p>Models that learn to predict what comes next in medical video or images, such as JEPA models for surgery, and use that to spot unusual events without labels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="body">
+      <article class="pub">
+        <div class="venue"><span class="tag">NeurIPS 2026, NewInML Workshop</span><span class="tag warm">Poster, presenting author</span></div>
+        <h3><a href="https://openreview.net/forum?id=I89wzBV8OB" target="_blank" rel="noopener">What Does Language Alter Medical Vision-Language Model Decisions Across Domains? A Seven-Language Chest X-Ray Study</a></h3>
+        <div class="authors">A. L. Bouaziz, D. M. Yagoub, I. Souami, Z. Miled, <b>I. Sais</b>, N. Rahal, B. Halil, C. Soundous, A. Rezzoug, L. Chebouba</div>
+        <div class="figures">
+          <div><strong>10</strong><span>vision language models</span></div>
+          <div><strong>11</strong><span>chest X-ray domains</span></div>
+          <div><strong>7</strong><span>prompt languages</span></div>
+        </div>
+        <p>We tested 10 vision language models on chest X-rays from 11 domains, asking the same questions in 7 languages. The answers change with the language, and so does the ranking of the models. I worked mainly on the study design and the experiments, and I present the poster at the workshop.</p>
+      </article>
+      <article class="pub">
+        <div class="venue"><span class="tag warm">Manuscript in preparation, 2026</span></div>
+        <h3>LLM agents for the coordination of heterogeneous robot teams</h3>
+        <div class="authors"><b>I. Sais</b>, O. Teytaud and coauthors, Thales cortAIx Labs</div>
+        <p>This paper describes the system I built at Thales. A person gives an order in plain language, and the agents turn it into a shared plan for drones and ground robots, with retrieval for reasoning, collision avoidance without a central controller, and an evaluation that gives the same result every time it is run.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="body">
+      <div class="entry">
+        <h3>Thales cortAIx Labs</h3><span class="when">Mar to Oct 2026</span>
+        <div class="role">Research intern on LLM agents for robot teams, supervised by Olivier Teytaud and Mathieu Marchand</div>
+        <ul>
+          <li>Built LLM agents that turn spoken or written orders into coordinated actions for drones and ground robots working together.</li>
+          <li>Added retrieval augmented reasoning, decentralized collision avoidance, and a repeatable evaluation with a new success metric used together with SPL and nDTW.</li>
+          <li>Tested vision language action models from perception to control. The system was shown at Eurosatory 2026.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>LISN, Université Paris-Saclay</h3><span class="when">Jan to Apr 2025</span>
+        <div class="role">Research intern on LLMs and knowledge graphs, supervised by Prof. Fatiha Saïs</div>
+        <ul>
+          <li>Generated synthetic health data with a tabular GAN and a conditional VAE, and linked it to an RDF knowledge graph built from the French INCA 2 nutrition survey.</li>
+          <li>Checked each profile with SHACL rules and used an LLM to write dietary recommendations based on the graph.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>SUEZ</h3><span class="when">Apr to Sep 2024</span>
+        <div class="role">AI research intern in environmental sensing</div>
+        <ul>
+          <li>Built a multispectral camera system that estimates the pollution level of wastewater from optical signals, and calibrated it for use in the field.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>IntelligIA</h3><span class="when">Oct 2024 to Feb 2026</span>
+        <div class="role">Data scientist in NLP and LLMs, first as an apprentice, then on contract</div>
+        <ul>
+          <li>Built a full pipeline that reads legal PDF documents and pulls out the key information, using RAG search, LoRA fine tuning and NER models (BERT, CamemBERT).</li>
+          <li>Put a YOLOv8 model into production to detect handwritten signatures.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <div class="body">
+      <div class="projects">
+        <div class="proj">
+          <span class="result">Finalist, top 6 of about 100 teams</span>
+          <h3>AC-JEPA, a world model for robotic surgery</h3>
+          <p>We trained an action conditioned JEPA on videos of robotic suturing. When the model fails to predict the next moment well, we treat it as an anomaly, so no labels are needed. Built on NVIDIA B200 GPUs at Hack The World(s), a world model hackathon sponsored by Yann LeCun.</p>
+        </div>
+        <div class="proj">
+          <span class="result">1st place, Paris Research Hackathon</span>
+          <h3>Flow matching for floor plans</h3>
+          <p>A rectified flow transformer that generates floor plans about 10 times faster than a diffusion baseline. Built at the research hackathon organised by TUM.ai and EHL.</p>
+        </div>
+        <div class="proj">
+          <span class="result">MVA health track</span>
+          <h3>Brain MRI analysis</h3>
+          <p>Texture features from brain MRI to study Parkinson's disease, and gray matter features to classify schizophrenia.</p>
+        </div>
+        <div class="proj">
+          <span class="result">Work with a clinician</span>
+          <h3>Retinal image analysis</h3>
+          <p>Deep learning on retinal images, done together with a doctor in India.</p>
+        </div>
+      </div>
+      <p class="meta">More of my code is on <a href="https://github.com/Ilyes2000" target="_blank" rel="noopener">github.com/Ilyes2000</a></p>
+    </div>
+  </section>
+
+  <section id="awards">
+    <h2>Awards</h2>
+    <div class="body">
+      <ul class="awards">
+        <li><span class="yr">2026</span><div><b>1st place, Mistral AI Hackathon</b></div></li>
+        <li><span class="yr">2026</span><div><b>1st place, Paris Research Hackathon</b><small>Organised by TUM.ai and EHL</small></div></li>
+        <li><span class="yr">2026</span><div><b>Finalist, Hack The World(s)</b><small>Top 6 of about 100 teams, world model hackathon sponsored by Yann LeCun</small></div></li>
+        <li><span class="yr">2026</span><div><b>Winner, Team Spirit Award, GenHack 4</b><small>Captain of team PentaGen, among 60 international teams, organised by École Polytechnique and BNP Paribas. <a href="https://www.polytechnique.edu/actualites/genhack-4-le-pari-reussi-dune-intelligence-collective-face-au-defi-climatique" target="_blank" rel="noopener">Read the École Polytechnique article</a></small></div></li>
+        <li><span class="yr">2026</span><div><b>Certificate of Achievement, BlueQubit Quantum Hackathon at MIT</b><small>Part of iQuHACK</small></div></li>
+        <li><span class="yr">2025</span><div><b>1st place, IBM Granite and AI Agent Hackathon</b></div></li>
+        <li><span class="yr">2025</span><div><b>5th place, Microsoft RAGHack</b><small>AI agent hackathon</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="body">
+      <div class="edu">
+        <div><h3>ENS Paris-Saclay</h3><span>M.Sc. MVA (Mathematics, Vision, Learning), health track</span><span class="meta">2025 to 2026</span><span class="score">With honours</span></div>
+        <div><h3>Université Paris-Saclay</h3><span>M.Sc. in Computer Science, Data Science</span><span class="meta">2024 to 2026</span><span class="score">Mention Bien</span></div>
+        <div><h3>Université Paris Dauphine PSL</h3><span>First year of M.Sc., Computer Science, Decision and Data</span><span class="meta">2023 to 2024</span><span class="score">Ranked 6th out of 38</span></div>
+        <div><h3>Université de Rennes</h3><span>B.Sc. in Computer Science</span><span class="meta">2021 to 2023</span><span class="score">With honours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="body">
+      <dl class="kv">
+        <dt>Machine learning</dt><dd>PyTorch, Hugging Face, vision language models, LLM agents, RAG, LoRA, JEPA, diffusion models, flow matching</dd>
+        <dt>Compute</dt><dd>SLURM, training on several NVIDIA B200 GPUs, Docker, Git, Azure ML, AWS</dd>
+        <dt>Programming</dt><dd>Python, C, C++, Java, SQL</dd>
+        <dt>Certifications</dt><dd>Microsoft Fabric Data Engineer Associate<br>Microsoft Azure AI Engineer Associate<br>AWS Machine Learning Engineer Associate</dd>
+        <dt>Languages</dt><dd>Kabyle (native), Arabic, French, English</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <span>Ilyes Sais, Paris, France</span>
+    <span style="display:flex;flex-wrap:wrap;gap:1rem"><a href="https://www.linkedin.com/in/ilyes-sais" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Ilyes2000" target="_blank" rel="noopener">GitHub</a><span>ilyessais2000@gmail.com</span></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('copy-email'), el=document.getElementById('email');
+  function selectText(){
+    try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}
+  }
+  btn.addEventListener('click',function(){
+    var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy';},1600);};
+    try{
+      navigator.clipboard.writeText(el.textContent).then(done,function(){selectText();btn.textContent='Selected';});
+    }catch(e){selectText();btn.textContent='Selected';}
+  });
+})();
+</script>
+
+</body>
+</html>
